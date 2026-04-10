@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>SkyElite Flights | Book Your Flights Easily</title>
+<meta name="description" content="Book your next trip with SkyElite - Exclusive offers on flight tickets">
+<meta name="theme-color" content="#0f172a">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ========== HEADER ========== -->
+<header id="header" role="banner">
+  <div class="header-inner container">
+    <a href="/" class="logo" aria-label="SkyElite - Home">
+      SkyElite <i class="fas fa-plane-departure"></i>
+    </a>
+
+    <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+      <ul>
+        <li><a href="#" aria-current="page" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="#destinations" data-i18n="nav_destinations">الوجهات</a></li>
+        <li><a href="#my-bookings" data-i18n="nav_bookings">حجوزاتي</a></li>
+        <li><a href="#offers" data-i18n="nav_offers">العروض</a></li>
+        <li><a href="#" id="mci-btn" class="mci-nav-btn" data-i18n="nav_mci">MCI</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">
+        <i class="fas fa-globe"></i>
+        <span class="lang-label">EN</span>
+      </button>
+      <button class="header-cta" aria-label="Sign in">
+        <i class="fas fa-user" style="margin-left:6px"></i>
+        <span data-i18n="btn_signin">دخول</span>
+      </button>
+    </div>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ========== MOBILE MENU ========== -->
+<div class="menu-overlay" id="menu-overlay"></div>
+<nav class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile menu">
+  <div class="mobile-menu-header">
+    <a href="/" class="logo">SkyElite ✈️</a>
+    <button class="close-menu" aria-label="Close menu"><i class="fas fa-times"></i></button>
+  </div>
+  <ul class="mobile-nav">
+    <li><a href="#"><i class="fas fa-home"></i> <span data-i18n="nav_home">الرئيسية</span></a></li>
+    <li><a href="#destinations"><i class="fas fa-map-marker-alt"></i> <span data-i18n="nav_destinations">الوجهات</span></a></li>
+    <li><a href="#"><i class="fas fa-suitcase"></i> <span data-i18n="nav_bookings">حجوزاتي</span></a></li>
+    <li><a href="#"><i class="fas fa-tags"></i> <span data-i18n="nav_offers">العروض</span></a></li>
+    <li><a href="#" id="mci-btn-mobile"><i class="fas fa-users"></i> <span data-i18n="nav_mci">MCI</span></a></li>
+    <li><a href="#"><i class="fas fa-headset"></i> <span data-i18n="nav_support">الدعم</span></a></li>
+  </ul>
+  <div class="mobile-menu-footer">
+    <button class="search-btn" style="margin-top:0">
+      <i class="fas fa-user"></i> <span data-i18n="btn_signin">تسجيل الدخول</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ========== MAIN ========== -->
+<main id="main">
+  
+  <!-- Hero Section (بدون صورة خلفية) -->
+  <section class="hero hero-solid">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-i18n="hero_badge">عروض حصرية على الرحلات</span>
+      </div>
+      <h1><span data-i18n="hero_title">احجز رحلتك</span><br><span data-i18n="hero_title2">حول العالم</span> ✈️</h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">اكتشف أفضل أسعار الطيران مع خدمة فاخرة وحجز فوري</p>
+
+      <!-- BOOKING CARD -->
+      <div class="booking-card">
+        <div class="booking-header">
+          <i class="fas fa-search-location"></i>
+          <span data-i18n="booking_search">ابحث عن رحلتك</span>
+        </div>
+
+        <!-- Trip Type -->
+        <div class="trip-type-toggle" role="tablist">
+          <button class="trip-type-btn active" role="tab" aria-selected="true" data-type="round" data-i18n="trip_round">ذهاب وعودة</button>
+          <button class="trip-type-btn" role="tab" aria-selected="false" data-type="one" data-i18n="trip_one">ذهاب فقط</button>
+          <button class="trip-type-btn" role="tab" aria-selected="false" data-type="multi" data-i18n="trip_multi">وجهات متعددة</button>
+        </div>
+
+        <!-- Form -->
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="form-fields">
+            <!-- From -->
+            <div class="form-field" id="from-field">
+              <label for="from-input" data-i18n="field_from">من</label>
+              <input type="text" id="from-input" class="field-input" placeholder="مدينة المغادرة" 
+                     autocomplete="off" required aria-label="Departure city">
+              <i class="fas fa-plane-departure field-icon" aria-hidden="true"></i>
+              <button type="button" class="field-clear" aria-label="Clear"><i class="fas fa-times"></i></button>
+              <div class="autocomplete-dropdown" id="from-dropdown" role="listbox"></div>
+            </div>
+
+            <!-- Swap -->
+            <div class="swap-container">
+              <button type="button" class="swap-btn" id="swap-btn" aria-label="Swap cities">
+                <i class="fas fa-exchange-alt"></i>
+              </button>
+            </div>
+
+            <!-- To -->
+            <div class="form-field" id="to-field">
+              <label for="to-input" data-i18n="field_to">إلى</label>
+              <input type="text" id="to-input" class="field-input" placeholder="مدينة الوصول" 
+                     autocomplete="off" required aria-label="Destination city">
+              <i class="fas fa-plane-arrival field-icon" aria-hidden="true"></i>
+              <button type="button" class="field-clear" aria-label="Clear"><i class="fas fa-times"></i></button>
+              <div class="autocomplete-dropdown" id="to-dropdown" role="listbox"></div>
+            </div>
+
+            <!-- Dates -->
+            <div class="date-row">
+              <div class="form-field">
+                <label for="depart-date" data-i18n="field_departure">المغادرة</label>
+                <input type="date" id="depart-date" class="field-input date-input" required aria-label="Departure date">
+                <i class="fas fa-calendar field-icon" aria-hidden="true"></i>
+              </div>
+              <div class="form-field" id="return-field">
+                <label for="return-date" data-i18n="field_return">العودة</label>
+                <input type="date" id="return-date" class="field-input date-input" aria-label="Return date">
+                <i class="fas fa-calendar-check field-icon" aria-hidden="true"></i>
+              </div>
+            </div>
+
+            <!-- Passengers -->
+            <div class="form-field">
+              <label data-i18n="field_passengers">المسافرون</label>
+              <div class="passengers-field" id="passengers-toggle" tabindex="0" role="button" 
+                   aria-haspopup="true" aria-expanded="false" aria-label="Select passengers">
+                <div class="passengers-info">
+                  <i class="fas fa-user-friends" aria-hidden="true"></i>
+                  <div>
+                    <div class="passengers-label" id="passengers-label">1 بالغ</div>
+                    <div class="passengers-count" id="passengers-count">اقتصادي</div>
+                  </div>
+                </div>
+                <i class="fas fa-chevron-down passengers-chevron" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="search-btn" id="search-btn">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <span data-i18n="btn_search">بحث عن رحلات</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TRIP RESULTS ========== -->
+  <section class="trip-results" id="trip-results" aria-label="Search results">
+    <div class="results-header">
+      <div>
+        <h2 class="results-title" id="results-title" data-i18n="results_title">الرحلات المتاحة</h2>
+        <span class="results-count" id="results-count"></span>
+      </div>
+      <button class="results-close" id="results-close" aria-label="Close results">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="filter-chips" role="tablist">
+      <button class="chip active" role="tab" aria-selected="true" data-filter="all" data-i18n="filter_all">الكل</button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="cheapest" data-i18n="filter_cheapest">الأرخص</button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="fastest" data-i18n="filter_fastest">الأسرع</button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="direct" data-i18n="filter_direct">مباشرة فقط</button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="morning" data-i18n="filter_morning">صباحاً</button>
+    </div>
+
+    <div class="loading-spinner" id="loading-spinner">
+      <div class="spinner"></div>
+      <span data-i18n="loading_text">جاري البحث عن أفضل الرحلات...</span>
+    </div>
+
+    <div id="results-list"></div>
+  </section>
+
+  <!-- ========== POPULAR DESTINATIONS ========== -->
+  <section class="popular-section" id="destinations">
+    <div class="section-header">
+      <h2 data-i18n="popular_title">🔥 وجهات رائجة</h2>
+      <a href="#" data-i18n="popular_viewall">عرض الكل ←</a>
+    </div>
+    <div class="dest-scroll" id="dest-scroll">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+</main>
+
+<!-- ========== PASSENGER MODAL ========== -->
+<div class="passenger-modal" id="passenger-modal" role="dialog" aria-modal="true" aria-label="Select passengers">
+  <div class="passenger-sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <h3 class="sheet-title" data-i18n="modal_passengers_title">المسافرون والفئة</h3>
+    
+    <div class="passenger-type">
+      <div class="pass-type-info">
+        <h4 data-i18n="pass_adults">بالغين</h4>
+        <p data-i18n="pass_adults_desc">12 سنة فأكثر</p>
+      </div>
+      <div class="pass-counter">
+        <button type="button" class="pass-btn" id="adults-minus" aria-label="Decrease adults">−</button>
+        <span class="pass-count" id="adults-count">1</span>
+        <button type="button" class="pass-btn" id="adults-plus" aria-label="Increase adults">+</button>
+      </div>
+    </div>
+
+    <div class="passenger-type">
+      <div class="pass-type-info">
+        <h4 data-i18n="pass_children">أطفال</h4>
+        <p data-i18n="pass_children_desc">2 - 11 سنة</p>
+      </div>
+      <div class="pass-counter">
+        <button type="button" class="pass-btn" id="children-minus" aria-label="Decrease children">−</button>
+        <span class="pass-count" id="children-count">0</span>
+        <button type="button" class="pass-btn" id="children-plus" aria-label="Increase children">+</button>
+      </div>
+    </div>
+
+    <div class="passenger-type">
+      <div class="pass-type-info">
+        <h4 data-i18n="pass_infants">رضع</h4>
+        <p data-i18n="pass_infants_desc">أقل من سنتين</p>
+      </div>
+      <div class="pass-counter">
+        <button type="button" class="pass-btn" id="infants-minus" aria-label="Decrease infants">−</button>
+        <span class="pass-count" id="infants-count">0</span>
+        <button type="button" class="pass-btn" id="infants-plus" aria-label="Increase infants">+</button>
+      </div>
+    </div>
+
+    <div class="passenger-type">
+      <div class="pass-type-info">
+        <h4 data-i18n="pass_class">درجة السفر</h4>
+        <p data-i18n="pass_class_desc">اختر فئة المقعد</p>
+      </div>
+      <div class="pass-counter">
+        <select id="class-select" class="class-select">
+          <option value="economy" data-i18n="class_economy">اقتصادي</option>
+          <option value="premium" data-i18n="class_premium">بريميوم</option>
+          <option value="business" data-i18n="class_business">رجال أعمال</option>
+          <option value="first" data-i18n="class_first">الدرجة الأولى</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" class="sheet-done-btn" id="passengers-done" data-i18n="btn_done">تم</button>
+  </div>
+</div>
+
+<!-- ========== MCI CONTRIBUTORS MODAL ========== -->
+<div class="mci-modal" id="mci-modal" role="dialog" aria-modal="true" aria-label="Project contributors">
+  <div class="mci-overlay" id="mci-overlay"></div>
+  <div class="mci-sheet">
+    <button class="mci-close" id="mci-close" aria-label="Close contributors">
+      <i class="fas fa-times"></i>
+    </button>
+    
+    <div class="mci-header">
+      <div class="mci-logo">
+        <i class="fas fa-users-cog"></i>
+      </div>
+      <h2 data-i18n="mci_title">فريق المشروع</h2>
+      <p data-i18n="mci_subtitle">المساهمون في تطوير SkyElite Flights</p>
+    </div>
+
+    <div class="mci-contributors">
+      <div class="contributor-card">
+        <div class="contributor-avatar">
+          <i class="fas fa-user-astronaut"></i>
+        </div>
+        <div class="contributor-info">
+          <h3>Youssef Hussein</h3>
+          <p data-i18n="role_lead">مطور الواجهة الأمامية</p>
+          <div class="contributor-social">
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contributor-card">
+        <div class="contributor-avatar">
+          <i class="fas fa-user-ninja"></i>
+        </div>
+        <div class="contributor-info">
+          <h3>Karim Abdelaleem</h3>
+          <p data-i18n="role_backend">مطور الخلفية وقواعد البيانات</p>
+          <div class="contributor-social">
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contributor-card">
+        <div class="contributor-avatar">
+          <i class="fas fa-user-graduate"></i>
+        </div>
+        <div class="contributor-info">
+          <h3>Farah Mohamed</h3>
+          <p data-i18n="role_design">مصممة تجربة المستخدم</p>
+          <div class="contributor-social">
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mci-footer">
+      <p data-i18n="mci_copyright">© 2026 SkyElite Flights. جميع الحقوق محفوظة.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== BOTTOM NAV ========== -->
+<nav class="bottom-nav" role="navigation" aria-label="Bottom navigation">
+  <a href="#" class="bottom-nav-item active">
+    <i class="fas fa-home"></i>
+    <span data-i18n="nav_home">الرئيسية</span>
+  </a>
+  <a href="#destinations" class="bottom-nav-item">
+    <i class="fas fa-compass"></i>
+    <span data-i18n="nav_explore">استكشف</span>
+  </a>
+  <a href="#" class="bottom-nav-item">
+    <i class="fas fa-suitcase-rolling"></i>
+    <span data-i18n="nav_bookings">حجوزاتي</span>
+  </a>
+  <a href="#" class="bottom-nav-item">
+    <i class="fas fa-tags"></i>
+    <span data-i18n="nav_offers">العروض</span>
+  </a>
+  <a href="#" class="bottom-nav-item">
+    <i class="fas fa-user-circle"></i>
+    <span data-i18n="nav_account">حسابي</span>
+  </a>
+</nav>
+
+<!-- ========== TOAST ========== -->
+<div class="toast" id="toast" role="alert" aria-live="polite">
+  <i class="fas fa-check-circle" aria-hidden="true"></i>
+  <span id="toast-text"></span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
